@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Digital Burger Menu</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec1313",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#120808",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: "Plus Jakarta Sans", sans-serif;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex flex-col">
+<!-- Header Section -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10 px-4 pt-6 pb-4">
+<div class="flex items-center justify-between mb-4">
+<div class="flex flex-col">
+<span class="text-xs font-semibold text-primary uppercase tracking-wider">Order From</span>
+<h1 class="text-xl font-extrabold flex items-center gap-2">
+                    Burger Joint <span class="material-symbols-outlined text-primary text-sm">verified</span>
+</h1>
+</div>
+<button class="relative p-2 bg-primary/10 dark:bg-primary/20 rounded-xl text-primary">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="absolute -top-1 -right-1 bg-primary text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full border-2 border-background-dark">2</span>
+</button>
+</div>
+<!-- Search & Filter -->
+<div class="flex gap-3">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-white dark:bg-white/5 border-none rounded-xl py-3 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary/50 transition-all outline-none" placeholder="Search burgers, sides..." type="text"/>
+</div>
+<button class="bg-primary text-white p-3 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined">tune</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-4 pb-32">
+<!-- Category Selector -->
+<div class="flex gap-3 py-6 overflow-x-auto hide-scrollbar">
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-primary px-5 text-white shadow-lg shadow-primary/20">
+<span class="text-sm font-bold leading-normal">Burgers</span>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 px-5 text-slate-600 dark:text-slate-300">
+<span class="text-sm font-bold leading-normal">Sides</span>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 px-5 text-slate-600 dark:text-slate-300">
+<span class="text-sm font-bold leading-normal">Drinks</span>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 px-5 text-slate-600 dark:text-slate-300">
+<span class="text-sm font-bold leading-normal">Desserts</span>
+</button>
+</div>
+<!-- Featured Section -->
+<section class="mb-8">
+<div class="relative w-full aspect-[16/9] rounded-2xl overflow-hidden mb-4 group">
+<img class="w-full h-full object-cover" data-alt="Juicy premium double cheeseburger with fresh toppings" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUZYKyfXTpepE-oevJocorRPdP9DapFbgvvT4kTBFutD8TT2MUvvPQJlEKWKEziMLDgCxQ7KMYR9fcX29nUK9gR9arWeJFOr_Gk4TROrHQYGXInGk2YSDijk8fVoWKEjV355pUXpX4ZXE8aUI2zHU2XkaodkA2apDg55JSfwE30TqLGamMmnmgHFvP4RwTsLV0jzJE-Pplwsf46L68NpF3MeDQFBphdzYJB2pMS64to7vcrUXZI4K9I4IGa3uX1hpARUAFURHWYrM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-5">
+<span class="bg-primary text-white text-[10px] font-black px-2 py-1 rounded w-fit mb-2 uppercase">Best Seller</span>
+<h3 class="text-white text-2xl font-black mb-1">Ultimate Wagyu Monster</h3>
+<p class="text-slate-300 text-xs mb-3 line-clamp-1">Double Wagyu patty, aged cheddar, caramelized onions, truffle aioli.</p>
+<div class="flex items-center justify-between">
+<span class="text-primary text-xl font-bold">$18.99</span>
+<button
+  class="add-to-cart size-8 rounded-lg bg-primary text-white"
+  data-name="The Classic OG"
+  data-price="12.50"
+>
+  <span class="material-symbols-outlined">add</span>
+</button>
+
+</div>
+</div>
+</div>
+</section>
+<!-- Menu Grid -->
+<div class="grid grid-cols-1 gap-6">
+<h2 class="text-lg font-extrabold tracking-tight">Classic Selection</h2>
+<!-- Item 1 -->
+<div class="flex gap-4 p-3 bg-white dark:bg-white/5 rounded-2xl border border-slate-100 dark:border-white/5 shadow-sm">
+<div class="w-28 h-28 rounded-xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Classic beef burger with melted cheese" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCb86ziPZ9BbnnJRWPI2j1_Uecm1G2H8rOLAz2TrPHgCP2Mgc9TRyJ4Ls0QKyWcO9G8S4zQDxunRRl19hkyB9na40UXQqzGNsRxZMIS7Gz41yY2bkNQPsPL0k77TzWPerSYHbxCKQa3PvMwXHa-zNP1ozpoDFuVJffo9TcmcnhFLYJDm0hn_QbtH0TINX3Yg_Pbrhw6D2nim-6zucpxFXKe5aXKDRltT_prD7XUh0bAZoyADt0retKwI_YtWjqMW9n1HTs4C4w_AA"/>
+</div>
+<div class="flex flex-col justify-between flex-1 py-1">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-base leading-tight">The Classic OG</h4>
+<span class="text-primary font-bold">$12.50</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs mt-1 leading-relaxed line-clamp-2">
+                            100% Angus beef, crisp lettuce, tomato, pickles, and our signature secret sauce.
+                        </p>
+</div>
+<div class="flex items-center justify-between mt-2">
+<div class="flex gap-1">
+<span class="material-symbols-outlined text-[14px] text-yellow-500 fill-yellow-500">star</span>
+<span class="text-[10px] font-bold text-slate-400">4.8 (120+)</span>
+</div>
+<button class="size-8 rounded-lg bg-primary text-white flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-xl">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex gap-4 p-3 bg-white dark:bg-white/5 rounded-2xl border border-slate-100 dark:border-white/5 shadow-sm">
+<div class="w-28 h-28 rounded-xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Spicy chicken burger with jalapenos" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApqj5QAMLSOe7rqN0ezB_CmeZ06EC6KnurhgtNRokP7UM3a8VNaR31TzQnaeEUDfmrwYhkFMNVQ3wE4-t4hI0NasRtWAbf0P2mivJ-HNv9NrjCk19MFRiWGJYtP5lw7OqJCQrGFDZ5Tmv5GXY6-PKKnpOb6rtdfYcpmBjo-QFmFfI_Ex_-zCFx-5LH8oJZ0LEBRNcBtQtQKFgWG1Pn8NFbraPzRXLGjDjsR0U3IVkiXuIKVZhf3280wuus5otaVR3PtsYisNm2KnY"/>
+</div>
+<div class="flex flex-col justify-between flex-1 py-1">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-base leading-tight">Nashville Heat</h4>
+<span class="text-primary font-bold">$14.00</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs mt-1 leading-relaxed line-clamp-2">
+                            Buttermilk fried chicken, spicy habanero glaze, cooling slaw, and ranch.
+                        </p>
+</div>
+<div class="flex items-center justify-between mt-2">
+<div class="flex gap-2 items-center">
+<span class="bg-primary/10 text-primary text-[9px] px-1.5 py-0.5 rounded font-black uppercase">Spicy</span>
+<span class="text-[10px] font-bold text-slate-400">4.9 (85)</span>
+</div>
+<button class="size-8 rounded-lg bg-primary text-white flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-xl">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex gap-4 p-3 bg-white dark:bg-white/5 rounded-2xl border border-slate-100 dark:border-white/5 shadow-sm">
+<div class="w-28 h-28 rounded-xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Gourmet vegan burger with plant-based patty" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3VEzWRyZJVBBZHu2HGhJyimm2uxG8mTOaUZZbL0xFsUUWDs0QFOLJHLkNNLcSMKctE1VXVVed5kk2fkct5LGeOL_sTEpnipJJo2arp_ajgu--OlyYFPB-OxxClyr0-mAKqpeGBi_bFMN-js77mzyG3njme3e9Ei3iOqfHPuojSMu-GBQpQ8SaDjrBj5XdYro7YFquuCbf7aLvUxEBwlHZpO3fL5N4FyrGccGU0xXYLFYjlbucSI0A2R6LSZXwUkHgQV_Z4CQgpDM"/>
+</div>
+<div class="flex flex-col justify-between flex-1 py-1">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-base leading-tight">Earth Burger</h4>
+<span class="text-primary font-bold">$13.50</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs mt-1 leading-relaxed line-clamp-2">
+                            Plant-based patty, vegan cheddar, smashed avocado, and organic sprouts.
+                        </p>
+</div>
+<div class="flex items-center justify-between mt-2">
+<div class="flex gap-2 items-center">
+<span class="bg-green-500/10 text-green-500 text-[9px] px-1.5 py-0.5 rounded font-black uppercase">Vegan</span>
+</div>
+<button class="size-8 rounded-lg bg-primary text-white flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-xl">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 4 (Side) -->
+<h2 class="text-lg font-extrabold tracking-tight mt-4">Essential Sides</h2>
+<div class="flex gap-4 p-3 bg-white dark:bg-white/5 rounded-2xl border border-slate-100 dark:border-white/5 shadow-sm">
+<div class="w-28 h-28 rounded-xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Golden crispy french fries with rosemary" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUjG3QVITvFIViuyiDfT0RKUYMFMmN6vhfKRgIazrPWK32tvgYpqZ0FWf1Cw8_-ihuBnphKV9wcVAhtwSKVqWn3rhgzCtAfGqDTlED0hym-LZaGpScY5JOTOe8NFNQrEqc15E2AVHy5GMojn6TMH2q8mqMTseu804xokdSScqRuCp1USsZuHOEr7qq3uwQMeo9eXuN6aaJKQEHvXpzCdjndeKI6chZVAnovFJx6xf8c6qlO2ioth1poNiXg85nwIxxRqaRNRXL2Ik"/>
+</div>
+<div class="flex flex-col justify-between flex-1 py-1">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-base leading-tight">Truffle Parm Fries</h4>
+<span class="text-primary font-bold">$6.99</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs mt-1 leading-relaxed line-clamp-2">
+                            Hand-cut potatoes tossed in white truffle oil and aged parmesan cheese.
+                        </p>
+</div>
+<div class="flex items-center justify-end mt-2">
+<button class="size-8 rounded-lg bg-primary text-white flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-xl">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white dark:bg-background-dark/95 backdrop-blur-xl border-t border-slate-100 dark:border-white/5 px-6 pt-3 pb-8 flex items-center justify-between z-50">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill-primary">restaurant_menu</span>
+<span class="text-[10px] font-bold">Menu</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-[10px] font-bold">Orders</span>
+</a>
+<div class="relative -top-8">
+<button class="bg-primary text-white size-14 rounded-full flex items-center justify-center shadow-xl shadow-primary/40 border-4 border-white dark:border-background-dark">
+<span class="material-symbols-outlined text-3xl">shopping_cart</span>
+</button>
+</div>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">loyalty</span>
+<span class="text-[10px] font-bold">Offers</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold">Profile</span>
+</a>
+</nav>
+<!-- Floating Order Summary -->
+<div class="fixed bottom-24 left-4 right-4 z-40 transform transition-all pointer-events-none">
+<div class="bg-primary rounded-2xl p-4 flex items-center justify-between shadow-2xl shadow-primary/30 pointer-events-auto">
+<div class="flex items-center gap-3">
+<div class="bg-white/20 p-2 rounded-lg">
+<span class="material-symbols-outlined text-white">shopping_basket</span>
+</div>
+<div class="flex flex-col">
+<span class="text-white font-bold text-sm">2 Items in Cart</span>
+<span class="text-white/80 text-[10px]">Estimated: 25-30 mins</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-white font-black text-lg">$31.49</span>
+<span class="material-symbols-outlined text-white">arrow_forward_ios</span>
+</div>
+</div>
+</div>
+<div id="root"></div>
+
+  <script type="module" src="/src/main.jsx"></script>
+</body></html>
