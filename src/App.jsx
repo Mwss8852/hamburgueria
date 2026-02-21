@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 
-
 export default function App() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [search, setSearch] = useState("");
@@ -10,8 +9,6 @@ export default function App() {
   const [clientName, setClientName] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("");
   const [currentSlide, setCurrentSlide] = useState(0);
-  const API = "http://localhost:3000/pedidos";
-
 
   /* =========================
      CATEGORIAS
@@ -167,7 +164,7 @@ export default function App() {
     ...burgers.filter(b => b.category === "Bebidas"),
     ...burgers.filter(b => b.category === "Petiscos"),
   ];
-  /* CARROSEL DE IMAGENS */
+
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentSlide(prev => prev === slides.length - 1 ? 0 : prev + 1);
@@ -252,7 +249,7 @@ export default function App() {
   function handleCheckout() {
     setOpenCheckout(true);
   }
-  async function confirmOrder() {
+  function confirmOrder() {
     if (!clientName) {
       alert("Digite seu nome!");
       return;
@@ -263,41 +260,21 @@ export default function App() {
       return;
     }
 
-    try {
-      const response = await fetch("http://localhost:3000/pedidos", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          cliente: clientName,
-          itens: orderType,
-          pagamento: paymentMethod,
-          total: parseFloat(totalPrice),
-        }),
-      });
+    alert(
+      `Pedido confirmado!\n\n` +
+      `Cliente: ${clientName}\n` +
+      `Itens: ${orderType}\n` +
+      `Pagamento: ${paymentMethod}\n` +
+      `Total: $${totalPrice}`
+    );
 
-      if (!response.ok) {
-        throw new Error("Erro ao enviar pedido");
-      }
-
-      const data = await response.json();
-
-      alert("Pedido confirmado e salvo no banco 🚀");
-
-      console.log("Pedido salvo:", data);
-
-      setCart([]);
-      setClientName("");
-      setPaymentMethod("");
-      setOpenCheckout(false);
-      setOpenCart(false);
-
-    } catch (error) {
-      console.error(error);
-      alert("Erro ao conectar com o servidor");
-    }
+    setCart([]);
+    setClientName("");
+    setPaymentMethod("");
+    setOpenCheckout(false);
+    setOpenCart(false);
   }
+
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#0f0f0f] to-black text-white font-sans">
